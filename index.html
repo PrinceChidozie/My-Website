@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FOLIO — Premium graphic design portfolio. Brand identity, editorial design, and visual storytelling." />
+  <title>PRINCE&PIXELS — Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════ -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav__logo">Prince<span>&</span>Pixels</a>
+
+    <ul class="nav__links">
+      <li><a href="index.html"     class="nav__link active">Home</a></li>
+      <li><a href="portfolio.html" class="nav__link">Portfolio</a></li>
+      <li><a href="#services"      class="nav__link">Services</a></li>
+      <li><a href="#contact"       class="nav__link">Contact</a></li>
+    </ul>
+
+    <button class="nav__toggle" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- ════════════════════════════════
+       PAGE WRAPPER
+  ════════════════════════════════ -->
+  <main class="page-wrapper">
+
+    <!-- ── HERO ── -->
+    <section class="hero" aria-label="Introduction">
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">Graphic Designer &amp; Art Director</p>
+
+        <h1 class="hero__title">
+          Craft that<br>
+          <em>speaks</em><br>
+          in silence.
+        </h1>
+
+        <p class="hero__subtitle">
+          Shaping brand identities, editorial systems, and visual narratives
+          for studios, founders, and cultural institutions worldwide.
+        </p>
+
+        <div class="hero__cta-row">
+          <a href="portfolio.html" class="btn-primary">
+            <span>View Portfolio</span>
+          </a>
+          <a href="#contact" class="btn-ghost">Let's Talk</a>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <figure class="hero__image-frame">
+          <!--
+            Replace src with your actual portrait or featured image.
+            Suggested dimensions: 900 × 1200 px.
+          -->
+          <img
+            src="assets/hero-portrait.jpg"
+            alt="Designer at work"
+            loading="eager"
+            width="900"
+            height="1200"
+          />
+        </figure>
+        <span class="hero__image-label">© 2026 Prince&Pixels Studio</span>
+      </div>
+
+    </section>
+
+
+    <!-- ── MARQUEE TICKER ── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__inner">
+        <!-- Items are doubled for seamless loop -->
+        <span class="marquee__item">Brand Identity</span>
+        <span class="marquee__item">Editorial Design</span>
+        <span class="marquee__item">Art Direction</span>
+        <span class="marquee__item">Motion &amp; Visual</span>
+        <span class="marquee__item">Packaging Design</span>
+        <span class="marquee__item">Typography</span>
+        <span class="marquee__item">Brand Identity</span>
+        <span class="marquee__item">Editorial Design</span>
+        <span class="marquee__item">Art Direction</span>
+        <span class="marquee__item">Motion &amp; Visual</span>
+        <span class="marquee__item">Packaging Design</span>
+        <span class="marquee__item">Typography</span>
+      </div>
+    </div>
+
+
+    <!-- ── ABOUT STRIP ── -->
+    <div class="about-strip reveal">
+      <div class="about-strip__item">
+        <p class="about-strip__num">8+</p>
+        <p class="about-strip__label">Years of practice</p>
+        <p class="about-strip__text">
+          Over eight years refining the art of visual communication across
+          multiple disciplines and industries.
+        </p>
+      </div>
+
+      <div class="about-strip__divider" aria-hidden="true"></div>
+
+      <div class="about-strip__item">
+        <p class="about-strip__num">120</p>
+        <p class="about-strip__label">Projects delivered</p>
+        <p class="about-strip__text">
+          From bespoke brand systems to large-scale editorial projects for
+          cultural institutions and global agencies.
+        </p>
+      </div>
+
+      <div class="about-strip__divider" aria-hidden="true"></div>
+
+      <div class="about-strip__item">
+        <p class="about-strip__num">40+</p>
+        <p class="about-strip__label">Clients worldwide</p>
+        <p class="about-strip__text">
+          A trusted creative partner for founders, studios, and institutions
+          spanning five continents.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- ── FEATURED WORKS ── -->
+    <section class="featured-works" id="work" aria-labelledby="worksHeading">
+
+      <div class="section__header">
+        <div>
+          <p class="section__label">Selected Work</p>
+          <h2 class="section__title" id="worksHeading">
+            Featured <em>Projects</em>
+          </h2>
+        </div>
+        <a href="portfolio.html" class="btn-arrow">
+          All Projects
+          <svg viewBox="0 0 24 24" stroke-width="1.5" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="works-grid reveal">
+
+        <!-- Large card -->
+        <article class="work-card work-card--large">
+          <!--
+            Replace src with your project image.
+            Use descriptive alt text for accessibility.
+          -->
+          <img
+            class="work-card__media"
+            src="assets/project-01.jpg"
+            alt="Maison Dune — Luxury brand identity project"
+            loading="lazy"
+            width="800"
+            height="1000"
+          />
+          <div class="work-card__overlay">
+            <p class="work-card__tag">Brand Identity</p>
+            <h3 class="work-card__title">Maison Dune</h3>
+          </div>
+        </article>
+
+        <!-- Small top -->
+        <article class="work-card work-card--small">
+          <img
+            class="work-card__media"
+            src="assets/project-02.jpg"
+            alt="Orion Records — Editorial design and typography"
+            loading="lazy"
+            width="600"
+            height="375"
+          />
+          <div class="work-card__overlay">
+            <p class="work-card__tag">Editorial</p>
+            <h3 class="work-card__title">Orion Records</h3>
+          </div>
+        </article>
+
+        <!-- Small bottom -->
+        <article class="work-card work-card--small">
+          <img
+            class="work-card__media"
+            src="assets/project-03.jpg"
+            alt="Vesper — Packaging design for luxury cosmetics"
+            loading="lazy"
+            width="600"
+            height="375"
+          />
+          <div class="work-card__overlay">
+            <p class="work-card__tag">Packaging</p>
+            <h3 class="work-card__title">Vesper</h3>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ── DIVIDER ── -->
+    <div class="divider"></div>
+
+
+    <!-- ── SERVICES ── -->
+    <section class="section" id="services" aria-labelledby="servicesHeading">
+
+      <div class="section__header">
+        <div>
+          <p class="section__label">What I Do</p>
+          <h2 class="section__title" id="servicesHeading">
+            Areas of <em>Expertise</em>
+          </h2>
+        </div>
+      </div>
+
+      <div class="services-grid reveal">
+
+        <div class="service-item">
+          <p class="service-item__num">01</p>
+          <h3 class="service-item__title">Brand Identity</h3>
+          <p class="service-item__desc">
+            End-to-end brand systems — logotype, colour, typography, tone of
+            voice, and brand guidelines that scale across every touchpoint.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <p class="service-item__num">02</p>
+          <h3 class="service-item__title">Editorial Design</h3>
+          <p class="service-item__desc">
+            Magazine layouts, annual reports, and publication design that
+            marries rigorous grid systems with expressive typographic voice.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <p class="service-item__num">03</p>
+          <h3 class="service-item__title">Art Direction</h3>
+          <p class="service-item__desc">
+            Creative leadership for campaigns, lookbooks, and shoots —
+            translating a brand's DNA into powerful, cohesive visual stories.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <p class="service-item__num">04</p>
+          <h3 class="service-item__title">Packaging &amp; Print</h3>
+          <p class="service-item__desc">
+            Structural and surface design for product packaging, with
+            meticulous attention to material, finish, and tactile experience.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <p class="service-item__num">05</p>
+          <h3 class="service-item__title">Motion &amp; Digital</h3>
+          <p class="service-item__desc">
+            Animated brand assets, title sequences, and digital design systems
+            bridging the physical and screen environments.
+          </p>
+        </div>
+
+        <div class="service-item">
+          <p class="service-item__num">06</p>
+          <h3 class="service-item__title">Consultation</h3>
+          <p class="service-item__desc">
+            Strategic design audits, workshop facilitation, and creative
+            direction for in-house teams seeking an external perspective.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── TESTIMONIAL ── -->
+    <section class="testimonial-block reveal" aria-label="Client testimonial">
+      <p class="testimonial-block__quote-mark" aria-hidden="true">"</p>
+      <div>
+        <p class="testimonial-block__text">
+          Working with Prince & Pixels transformed how we see our brand.
+          The level of craft, precision, and genuine creative thinking
+          they bring is unlike anything we've experienced before.
+        </p>
+        <p class="testimonial-block__author">
+          <strong>Amara Osei</strong> — Creative Director, Kente House
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ── CONTACT CTA ── -->
+    <section class="cta-strip" id="contact" aria-label="Contact call to action">
+      <div class="cta-strip__text">
+        <p class="section__label">Let's Collaborate</p>
+        <h2 class="cta-strip__title">
+          Ready to create<br>something <em>memorable?</em>
+        </h2>
+      </div>
+      <a href="mailto:hello@folio.studio" class="btn-primary">
+        <span>Get In Touch</span>
+      </a>
+    </section>
+
+  </main><!-- /page-wrapper -->
+
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <p class="footer__logo">Fo<span>.</span>lio</p>
+    <p class="footer__copy">&copy; 2026 Prince & Pixels Studio. All rights reserved.</p>
+    <nav class="footer__socials" aria-label="Social links">
+      <a href="#" rel="noopener noreferrer">Instagram</a>
+      <a href="#" rel="noopener noreferrer">Behance</a>
+      <a href="#" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </footer>
+
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════ -->
+  <script>
+    // ── Sticky nav shadow on scroll ──
+    const nav = document.getElementById('mainNav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.12 }
+    );
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FOLIO — Portfolio Gallery. Browse selected works in brand identity, editorial design, packaging, and art direction." />
+  <title>FOLIO — Portfolio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════ -->
+  <nav class="nav scrolled" id="mainNav">
+    <a href="index.html" class="nav__logo">Fo<span>.</span>lio</a>
+
+    <ul class="nav__links">
+      <li><a href="index.html"     class="nav__link">Home</a></li>
+      <li><a href="portfolio.html" class="nav__link active">Portfolio</a></li>
+      <li><a href="index.html#services" class="nav__link">Services</a></li>
+      <li><a href="index.html#contact"  class="nav__link">Contact</a></li>
+    </ul>
+
+    <button class="nav__toggle" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- ════════════════════════════════
+       PAGE WRAPPER
+  ════════════════════════════════ -->
+  <main class="page-wrapper">
+
+    <!-- ── GALLERY HERO ── -->
+    <header class="gallery-hero" aria-labelledby="galleryTitle">
+      <p class="section__label">Selected Work</p>
+      <h1 class="gallery-hero__title" id="galleryTitle">
+        The<br><em>Portfolio</em>
+      </h1>
+      <p class="gallery-hero__sub">
+        A curated body of work spanning brand identity, editorial systems,
+        packaging, and visual art direction — each piece crafted with
+        intention and precision.
+      </p>
+    </header>
+
+
+    <!-- ── FILTER BAR ── -->
+    <div class="filter-bar" role="tablist" aria-label="Filter portfolio by category">
+      <button class="filter-btn active" role="tab" aria-selected="true"  data-filter="all">All Work</button>
+      <button class="filter-btn"        role="tab" aria-selected="false" data-filter="brand">Brand Identity</button>
+      <button class="filter-btn"        role="tab" aria-selected="false" data-filter="editorial">Editorial</button>
+      <button class="filter-btn"        role="tab" aria-selected="false" data-filter="packaging">Packaging</button>
+      <button class="filter-btn"        role="tab" aria-selected="false" data-filter="motion">Motion</button>
+      <button class="filter-btn"        role="tab" aria-selected="false" data-filter="print">Print</button>
+    </div>
+
+
+    <!-- ── MASONRY GALLERY ── -->
+    <!--
+      HOW TO USE:
+      - Replace each <img> src with your own project image.
+      - The data-category attribute controls filtering.
+      - Vary .gallery-item--tall / --wide / --square for visual rhythm.
+      - Add as many .gallery-item blocks as needed.
+    -->
+    <section class="gallery-grid" aria-label="Portfolio gallery">
+
+      <!-- Row 1 -->
+      <article class="gallery-item gallery-item--tall" data-category="brand">
+        <img
+          src="assets/gallery-01.jpg"
+          alt="Maison Dune — Luxury lifestyle brand identity"
+          loading="lazy"
+          width="600"
+          height="800"
+        />
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Brand Identity</p>
+          <p class="gallery-item__name">Maison Dune</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--placeholder gallery-item--square" data-category="editorial">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="1"/>
+            <path d="M3 9h18M9 21V9"/>
+          </svg>
+          <span>Editorial / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Editorial</p>
+          <p class="gallery-item__name">Orion Records</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--placeholder gallery-item--wide" data-category="packaging">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+          <span>Packaging / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Packaging</p>
+          <p class="gallery-item__name">Vesper Cosmetics</p>
+        </div>
+      </article>
+
+      <!-- Row 2 -->
+      <article class="gallery-item gallery-item--placeholder gallery-item--wide" data-category="print">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+          <span>Print / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Print</p>
+          <p class="gallery-item__name">Atelier Annual</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--tall" data-category="brand">
+        <img
+          src="assets/gallery-02.jpg"
+          alt="Nocturne Studio — Minimalist brand system"
+          loading="lazy"
+          width="600"
+          height="800"
+        />
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Brand Identity</p>
+          <p class="gallery-item__name">Nocturne Studio</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--placeholder gallery-item--square" data-category="motion">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="10 8 16 12 10 16 10 8"/>
+          </svg>
+          <span>Motion / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Motion</p>
+          <p class="gallery-item__name">Solstice Title Sequence</p>
+        </div>
+      </article>
+
+      <!-- Row 3 -->
+      <article class="gallery-item gallery-item--placeholder gallery-item--square" data-category="editorial">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <path d="M4 4h16v16H4z"/>
+            <path d="M4 9h16M4 14h16M9 4v16"/>
+          </svg>
+          <span>Editorial / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Editorial</p>
+          <p class="gallery-item__name">Meridian Magazine</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--placeholder gallery-item--wide" data-category="packaging">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+          <span>Packaging / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Packaging</p>
+          <p class="gallery-item__name">Terra Botanicals</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--placeholder gallery-item--tall" data-category="brand">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l3 3"/>
+          </svg>
+          <span>Brand / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Brand Identity</p>
+          <p class="gallery-item__name">Axiom Capital</p>
+        </div>
+      </article>
+
+      <!-- Row 4 — extra items (duplicate pattern as needed) -->
+      <article class="gallery-item gallery-item--placeholder gallery-item--wide" data-category="print">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+          <span>Print / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Print</p>
+          <p class="gallery-item__name">Harbour House Stationery</p>
+        </div>
+      </article>
+
+      <article class="gallery-item gallery-item--placeholder gallery-item--square" data-category="motion">
+        <div class="placeholder-inner">
+          <svg viewBox="0 0 24 24" stroke-width="1" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+          <span>Motion / Coming Soon</span>
+        </div>
+        <div class="gallery-item__info">
+          <p class="gallery-item__category">Motion</p>
+          <p class="gallery-item__name">Flux Brand Film</p>
+        </div>
+      </article>
+
+    </section>
+    <!-- /gallery-grid -->
+
+
+    <!-- ── CONTACT CTA ── -->
+    <section class="cta-strip" id="contact" aria-label="Contact call to action">
+      <div class="cta-strip__text">
+        <p class="section__label">Start a Project</p>
+        <h2 class="cta-strip__title">
+          Have a vision?<br>Let's bring it <em>to life.</em>
+        </h2>
+      </div>
+      <a href="mailto:hello@folio.studio" class="btn-primary">
+        <span>Get In Touch</span>
+      </a>
+    </section>
+
+  </main><!-- /page-wrapper -->
+
+
+  <!-- ════════════════════════════════
+       FOOTER
+  ════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <p class="footer__logo">Fo<span>.</span>lio</p>
+    <p class="footer__copy">&copy; 2024 Folio Studio. All rights reserved.</p>
+    <nav class="footer__socials" aria-label="Social links">
+      <a href="#" rel="noopener noreferrer">Instagram</a>
+      <a href="#" rel="noopener noreferrer">Behance</a>
+      <a href="#" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </footer>
+
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════ -->
+  <script>
+    // ── Sticky nav shadow on scroll ──
+    const nav = document.getElementById('mainNav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ── Category filter ──
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const galleryItems = document.querySelectorAll('.gallery-item');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active state
+        filterBtns.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        const filter = btn.dataset.filter;
+
+        galleryItems.forEach(item => {
+          const match = filter === 'all' || item.dataset.category === filter;
+          item.style.transition = 'opacity 0.4s, transform 0.4s';
+          if (match) {
+            item.style.opacity = '1';
+            item.style.transform = 'scale(1)';
+            item.style.display = '';
+          } else {
+            item.style.opacity = '0';
+            item.style.transform = 'scale(0.96)';
+            setTimeout(() => { if (item.dataset.category !== filter && filter !== 'all') item.style.display = 'none'; }, 400);
+          }
+        });
+      });
+    });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }),
+      { threshold: 0.12 }
+    );
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

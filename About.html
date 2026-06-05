@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FOLIO — About. The story, philosophy, and process behind the studio." />
+  <title>FOLIO — About</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ── About-specific styles (extend, never override, style.css) ── -->
+  <style>
+    /* ── About Hero ── */
+    .about-hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 4rem;
+      padding-top: 6rem;
+      gap: 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-hero__image-wrap {
+      position: relative;
+      order: -1;
+    }
+
+    .about-hero__image-frame {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+    }
+
+    .about-hero__image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.6s;
+    }
+
+    .about-hero__image-frame:hover img {
+      transform: scale(1.04);
+      filter: grayscale(0%) contrast(1.05);
+    }
+
+    /* Gold corner accents — same pattern as hero on index.html */
+    .about-hero__image-frame::before,
+    .about-hero__image-frame::after {
+      content: '';
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--clr-gold);
+      border-style: solid;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .about-hero__image-frame::before {
+      top: -6px; left: -6px;
+      border-width: 1px 0 0 1px;
+    }
+
+    .about-hero__image-frame::after {
+      bottom: -6px; right: -6px;
+      border-width: 0 1px 1px 0;
+    }
+
+    /* Floating availability badge */
+    .about-hero__badge {
+      position: absolute;
+      bottom: -1rem;
+      left: -2rem;
+      background: var(--clr-surface-2);
+      border: 1px solid var(--clr-border);
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .about-hero__badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #5cba7d;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px rgba(92, 186, 125, 0.6);
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(1.25); }
+    }
+
+    .about-hero__badge-text {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--clr-muted);
+    }
+
+    .about-hero__badge-text strong {
+      display: block;
+      color: var(--clr-text);
+      font-weight: 400;
+      margin-bottom: 1px;
+    }
+
+    /* ── Philosophy / Values Grid ── */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--clr-border);
+      border: 1px solid var(--clr-border);
+    }
+
+    .value-item {
+      background: var(--clr-bg);
+      padding: 2.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.35s;
+    }
+
+    .value-item::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--clr-gold);
+      transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .value-item:hover { background: var(--clr-surface-2); }
+    .value-item:hover::before { width: 100%; }
+
+    .value-item__icon {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-style: italic;
+      color: var(--clr-gold-dim);
+      line-height: 1;
+      margin-bottom: 1.25rem;
+      user-select: none;
+    }
+
+    .value-item__title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--clr-white);
+      margin-bottom: 0.6rem;
+    }
+
+    .value-item__text {
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+      line-height: 1.9;
+    }
+
+    /* ── Process Timeline ── */
+    .process-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 80px 1px 1fr;
+      gap: 0 2.5rem;
+      align-items: start;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--clr-border);
+      transition: background 0.3s;
+    }
+
+    .process-step:first-child { border-top: 1px solid var(--clr-border); }
+
+    .process-step__num {
+      font-family: var(--font-display);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--clr-gold-dim);
+      line-height: 1;
+      transition: color 0.35s;
+    }
+
+    .process-step:hover .process-step__num { color: var(--clr-gold); }
+
+    .process-step__line {
+      background: var(--clr-border);
+      height: 100%;
+      min-height: 60px;
+      transition: background 0.35s;
+    }
+
+    .process-step:hover .process-step__line { background: var(--clr-gold-dim); }
+
+    .process-step__body { padding-top: 0.25rem; }
+
+    .process-step__title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: var(--clr-white);
+      margin-bottom: 0.5rem;
+    }
+
+    .process-step__desc {
+      font-size: 0.8rem;
+      color: var(--clr-muted);
+      line-height: 1.9;
+      max-width: 55ch;
+    }
+
+    .process-step__tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      font-size: 0.58rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--clr-gold);
+      border: 1px solid var(--clr-gold-dim);
+      padding: 0.2rem 0.65rem;
+    }
+
+    /* ── Clients / Logos Strip ── */
+    .clients-strip {
+      padding: var(--space-xl) 4rem;
+    }
+
+    .clients-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--clr-border);
+      border: 1px solid var(--clr-border);
+      margin-top: var(--space-lg);
+    }
+
+    .client-cell {
+      background: var(--clr-bg);
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      transition: background 0.35s;
+    }
+
+    .client-cell:hover { background: var(--clr-surface-2); }
+
+    .client-cell__name {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--clr-muted);
+      transition: color 0.3s;
+      text-align: center;
+    }
+
+    .client-cell:hover .client-cell__name { color: var(--clr-gold-light); }
+
+    .client-cell__industry {
+      font-size: 0.58rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--clr-border);
+      transition: color 0.3s;
+    }
+
+    .client-cell:hover .client-cell__industry { color: var(--clr-gold-dim); }
+
+    /* ── Toolkit / Skills Section ── */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .toolkit-col__label {
+      font-size: 0.62rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--clr-gold);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--clr-border);
+    }
+
+    .toolkit-col__list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .toolkit-col__item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid var(--clr-border);
+      font-size: 0.78rem;
+      color: var(--clr-muted);
+      letter-spacing: 0.04em;
+      transition: color 0.3s;
+    }
+
+    .toolkit-col__item:last-child { border-bottom: none; }
+    .toolkit-col__item:hover { color: var(--clr-text); }
+
+    .toolkit-col__item::after {
+      content: '→';
+      font-size: 0.65rem;
+      color: var(--clr-border);
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .toolkit-col__item:hover::after {
+      color: var(--clr-gold-dim);
+      transform: translateX(4px);
+    }
+
+    /* ── Responsive overrides ── */
+    @media (max-width: 1024px) {
+      .about-hero { padding-left: 2.5rem; padding-right: 2.5rem; gap: 3rem; }
+      .clients-strip { padding-left: 2.5rem; padding-right: 2.5rem; }
+      .clients-grid { grid-template-columns: repeat(2, 1fr); }
+      .toolkit-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .about-hero {
+        grid-template-columns: 1fr;
+        padding-top: 7rem;
+        text-align: center;
+      }
+
+      .about-hero__image-wrap { order: -1; }
+      .about-hero__image-frame { max-width: 300px; margin: 0 auto; }
+      .about-hero__badge { left: 50%; transform: translateX(-50%); white-space: nowrap; }
+      .hero__eyebrow { justify-content: center; }
+      .hero__subtitle { margin: 0 auto var(--space-lg); }
+      .hero__cta-row { justify-content: center; }
+
+      .values-grid { grid-template-columns: 1fr; }
+      .process-step { grid-template-columns: 56px 1px 1fr; gap: 0 1.5rem; }
+      .clients-grid { grid-template-columns: 1fr 1fr; }
+      .toolkit-grid { grid-template-columns: 1fr; }
+      .clients-strip { padding-left: 1.5rem; padding-right: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════
+       NAVIGATION  (identical to index & portfolio)
+  ════════════════════════════════ -->
+  <nav class="nav" id="mainNav">
+    <a href="index.html" class="nav__logo">Fo<span>.</span>lio</a>
+
+    <ul class="nav__links">
+      <li><a href="index.html"     class="nav__link">Home</a></li>
+      <li><a href="portfolio.html" class="nav__link">Portfolio</a></li>
+      <li><a href="about.html"     class="nav__link active">About</a></li>
+      <li><a href="index.html#contact" class="nav__link">Contact</a></li>
+    </ul>
+
+    <button class="nav__toggle" aria-label="Open navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- ════════════════════════════════
+       PAGE WRAPPER
+  ════════════════════════════════ -->
+  <main class="page-wrapper">
+
+    <!-- ── ABOUT HERO ── -->
+    <section class="about-hero" aria-labelledby="aboutHeading">
+
+      <div class="about-hero__image-wrap">
+        <figure class="about-hero__image-frame">
+          <!--
+            Replace src with your actual portrait.
+            Recommended: 900 × 1200 px, close-up or mid-shot.
+          -->
+          <img
+            src="assets/about-portrait.jpg"
+            alt="Portrait of the designer"
+            loading="eager"
+            width="900"
+            height="1200"
+          />
+        </figure>
+
+        <div class="about-hero__badge" aria-label="Currently available for projects">
+          <span class="about-hero__badge-dot" aria-hidden="true"></span>
+          <span class="about-hero__badge-text">
+            <strong>Available for Work</strong>
+            Accepting projects — 2024
+          </span>
+        </div>
+      </div>
+
+      <div class="hero__content">
+        <p class="hero__eyebrow">The Person Behind the Work</p>
+
+        <h1 class="hero__title" id="aboutHeading">
+          Design is<br>
+          a form of<br>
+          <em>listening.</em>
+        </h1>
+
+        <p class="hero__subtitle">
+          I'm a graphic designer and art director with over eight years of
+          experience shaping visual identities for brands that believe
+          craft is never incidental — it's the entire point.
+        </p>
+
+        <div class="hero__cta-row">
+          <a href="portfolio.html" class="btn-primary"><span>See the Work</span></a>
+          <a href="assets/folio-cv.pdf" class="btn-ghost" download>Download CV</a>
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- ── MARQUEE ── -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__inner">
+        <span class="marquee__item">Lagos</span>
+        <span class="marquee__item">London</span>
+        <span class="marquee__item">New York</span>
+        <span class="marquee__item">Paris</span>
+        <span class="marquee__item">Remote-First</span>
+        <span class="marquee__item">Open to Travel</span>
+        <span class="marquee__item">Lagos</span>
+        <span class="marquee__item">London</span>
+        <span class="marquee__item">New York</span>
+        <span class="marquee__item">Paris</span>
+        <span class="marquee__item">Remote-First</span>
+        <span class="marquee__item">Open to Travel</span>
+      </div>
+    </div>
+
+
+    <!-- ── PHILOSOPHY / VALUES ── -->
+    <section class="section" aria-labelledby="valuesHeading">
+
+      <div class="section__header">
+        <div>
+          <p class="section__label">Creative Philosophy</p>
+          <h2 class="section__title" id="valuesHeading">
+            What I <em>Believe</em>
+          </h2>
+        </div>
+      </div>
+
+      <div class="values-grid reveal">
+
+        <div class="value-item">
+          <p class="value-item__icon">I.</p>
+          <h3 class="value-item__title">Restraint is Power</h3>
+          <p class="value-item__text">
+            The most enduring design is achieved not by adding more, but by
+            understanding precisely what to remove. Every element must earn
+            its presence on the page.
+          </p>
+        </div>
+
+        <div class="value-item">
+          <p class="value-item__icon">II.</p>
+          <h3 class="value-item__title">Context is Everything</h3>
+          <p class="value-item__text">
+            A brand is not a logo. It is the entire felt experience of an
+            organisation. Great design reads the room — the culture, the
+            audience, the moment — before it ever picks up a pencil.
+          </p>
+        </div>
+
+        <div class="value-item">
+          <p class="value-item__icon">III.</p>
+          <h3 class="value-item__title">Typography Leads</h3>
+          <p class="value-item__text">
+            Type is voice made visible. Before colour, before image, the
+            choice of letterform communicates personality, authority, and
+            emotional register with extraordinary precision.
+          </p>
+        </div>
+
+        <div class="value-item">
+          <p class="value-item__icon">IV.</p>
+          <h3 class="value-item__title">Craft is Non-Negotiable</h3>
+          <p class="value-item__text">
+            Shortcuts are visible in the final work, even to those who
+            cannot name them. Meticulous attention to kerning, grid
+            alignment, and material finish is a form of respect for
+            the audience.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── DIVIDER ── -->
+    <div class="divider"></div>
+
+
+    <!-- ── PROCESS ── -->
+    <section class="section" aria-labelledby="processHeading">
+
+      <div class="section__header">
+        <div>
+          <p class="section__label">How I Work</p>
+          <h2 class="section__title" id="processHeading">
+            The <em>Process</em>
+          </h2>
+        </div>
+      </div>
+
+      <ol class="process-list reveal" aria-label="Design process steps">
+
+        <li class="process-step">
+          <span class="process-step__num" aria-hidden="true">01</span>
+          <div class="process-step__line" aria-hidden="true"></div>
+          <div class="process-step__body">
+            <h3 class="process-step__title">Discovery &amp; Listening</h3>
+            <p class="process-step__desc">
+              Every project begins with deep listening. I run structured
+              workshops and interviews to surface the real problem — not just
+              the stated brief. Understanding your audience, competitors, and
+              aspirations before any creative work begins.
+            </p>
+            <span class="process-step__tag">1 – 2 Weeks</span>
+          </div>
+        </li>
+
+        <li class="process-step">
+          <span class="process-step__num" aria-hidden="true">02</span>
+          <div class="process-step__line" aria-hidden="true"></div>
+          <div class="process-step__body">
+            <h3 class="process-step__title">Strategy &amp; Direction</h3>
+            <p class="process-step__desc">
+              Insights are translated into a clear creative strategy. I
+              present two or three distinct conceptual directions — each
+              with a distinct voice and visual rationale — so you choose
+              a path with genuine conviction.
+            </p>
+            <span class="process-step__tag">1 Week</span>
+          </div>
+        </li>
+
+        <li class="process-step">
+          <span class="process-step__num" aria-hidden="true">03</span>
+          <div class="process-step__line" aria-hidden="true"></div>
+          <div class="process-step__body">
+            <h3 class="process-step__title">Design &amp; Refinement</h3>
+            <p class="process-step__desc">
+              The chosen direction is developed with full rigour — every
+              typographic detail, colour relationship, and spatial decision
+              is intentional. Two rounds of revisions are included in all
+              project scopes.
+            </p>
+            <span class="process-step__tag">2 – 4 Weeks</span>
+          </div>
+        </li>
+
+        <li class="process-step">
+          <span class="process-step__num" aria-hidden="true">04</span>
+          <div class="process-step__line" aria-hidden="true"></div>
+          <div class="process-step__body">
+            <h3 class="process-step__title">Delivery &amp; Handoff</h3>
+            <p class="process-step__desc">
+              Final assets are packaged meticulously — print-ready files,
+              digital formats, brand guidelines, and source files — with
+              a handoff call ensuring your team can use everything with
+              total confidence.
+            </p>
+            <span class="process-step__tag">1 Week</span>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+
+    <!-- ── CLIENTS ── -->
+    <section class="clients-strip section--alt" aria-labelledby="clientsHeading">
+
+      <div class="section__header" style="margin-bottom: 0;">
+        <div>
+          <p class="section__label">Trusted By</p>
+          <h2 class="section__title" id="clientsHeading">
+            Past <em>Clients</em>
+          </h2>
+        </div>
+      </div>
+
+      <div class="clients-grid reveal">
+
+        <div class="client-cell">
+          <p class="client-cell__name">Maison Dune</p>
+          <p class="client-cell__industry">Luxury Lifestyle</p>
+        </div>
+
+        <div class="client-cell">
+          <p class="client-cell__name">Orion Records</p>
+          <p class="client-cell__industry">Music &amp; Entertainment</p>
+        </div>
+
+        <div class="client-cell">
+          <p class="client-cell__name">Vesper Cosmetics</p>
+          <p class="client-cell__industry">Beauty &amp; Wellness</p>
+        </div>
+
+        <div class="client-cell">
+          <p class="client-cell__name">Axiom Capital</p>
+          <p class="client-cell__industry">Finance</p>
+        </div>
+
+        <div class="client-cell">
+          <p class="client-cell__name">Nocturne Studio</p>
+          <p class="client-cell__industry">Architecture</p>
+        </div>
+
+        <div class="client-cell">
+          <p class="client-cell__name">Terra Botanicals</p>
+          <p class="client-cell__industry">Wellness &amp; Retail</p>
+        </div>
+
+        <div class="client-cell">
+          <p class="client-cell__name">Harbour House</p>
+          <p class="client-cell__industry">Hospitality</p>
+        </div>
+
+        <div class="client-cell">
+          <p class="client-cell__name">Meridian Press</p>
+          <p class="client-cell__industry">Publishing</p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── TOOLKIT ── -->
+    <section class="section" aria-labelledby="toolkitHeading">
+
+      <div class="section__header">
+        <div>
+          <p class="section__label">Skills &amp; Tools</p>
+          <h2 class="section__title" id="toolkitHeading">
+            The <em>Toolkit</em>
+          </h2>
+        </div>
+      </div>
+
+      <div class="toolkit-grid reveal">
+
+        <div class="toolkit-col">
+          <p class="toolkit-col__label">Design</p>
+          <ul class="toolkit-col__list">
+            <li class="toolkit-col__item">Brand Identity Systems</li>
+            <li class="toolkit-col__item">Editorial &amp; Publication</li>
+            <li class="toolkit-col__item">Packaging &amp; Print</li>
+            <li class="toolkit-col__item">Art Direction</li>
+            <li class="toolkit-col__item">Typography</li>
+            <li class="toolkit-col__item">Motion Graphics</li>
+          </ul>
+        </div>
+
+        <div class="toolkit-col">
+          <p class="toolkit-col__label">Software</p>
+          <ul class="toolkit-col__list">
+            <li class="toolkit-col__item">Adobe Illustrator</li>
+            <li class="toolkit-col__item">Adobe InDesign</li>
+            <li class="toolkit-col__item">Adobe Photoshop</li>
+            <li class="toolkit-col__item">Adobe After Effects</li>
+            <li class="toolkit-col__item">Figma</li>
+            <li class="toolkit-col__item">Procreate</li>
+          </ul>
+        </div>
+
+        <div class="toolkit-col">
+          <p class="toolkit-col__label">Soft Skills</p>
+          <ul class="toolkit-col__list">
+            <li class="toolkit-col__item">Client Workshops</li>
+            <li class="toolkit-col__item">Creative Strategy</li>
+            <li class="toolkit-col__item">Project Management</li>
+            <li class="toolkit-col__item">Presentation &amp; Pitching</li>
+            <li class="toolkit-col__item">Cross-disciplinary Collaboration</li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ── TESTIMONIAL ── -->
+    <section class="testimonial-block reveal" aria-label="Client testimonial">
+      <p class="testimonial-block__quote-mark" aria-hidden="true">"</p>
+      <div>
+        <p class="testimonial-block__text">
+          What sets this studio apart is the ability to hold the strategic
+          and the aesthetic in the same hand — the work is always beautiful,
+          and it always means something.
+        </p>
+        <p class="testimonial-block__author">
+          <strong>Chidinma Eze</strong> — Founder, Terra Botanicals
+        </p>
+      </div>
+    </section>
+
+
+    <!-- ── CONTACT CTA ── -->
+    <section class="cta-strip" aria-label="Contact call to action">
+      <div class="cta-strip__text">
+        <p class="section__label">Work Together</p>
+        <h2 class="cta-strip__title">
+          Let's build something<br>worth <em>remembering.</em>
+        </h2>
+      </div>
+      <a href="mailto:hello@folio.studio" class="btn-primary">
+        <span>Start a Conversation</span>
+      </a>
+    </section>
+
+  </main><!-- /page-wrapper -->
+
+
+  <!-- ════════════════════════════════
+       FOOTER  (identical to all pages)
+  ════════════════════════════════ -->
+  <footer class="footer" aria-label="Site footer">
+    <p class="footer__logo">Fo<span>.</span>lio</p>
+    <p class="footer__copy">&copy; 2024 Folio Studio. All rights reserved.</p>
+    <nav class="footer__socials" aria-label="Social links">
+      <a href="#" rel="noopener noreferrer">Instagram</a>
+      <a href="#" rel="noopener noreferrer">Behance</a>
+      <a href="#" rel="noopener noreferrer">LinkedIn</a>
+    </nav>
+  </footer>
+
+
+  <!-- ════════════════════════════════
+       SCRIPTS
+  ════════════════════════════════ -->
+  <script>
+    // ── Sticky nav backdrop on scroll ──
+    const nav = document.getElementById('mainNav');
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      }),
+      { threshold: 0.12 }
+    );
+    reveals.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
